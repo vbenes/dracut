@@ -29,6 +29,16 @@ nm_generate_connections() {
             done
         fi
     fi
+
+    # Apply the hostname parsed by nm-initrd-generator, if any, before
+    # NetworkManager starts. When NM ships its own initrd units this is
+    # already done by NetworkManager-config-initrd.service; otherwise the
+    # hostname used to be applied only later by nm-run.sh in the
+    # initqueue/settled hook, which races with NM's hostname policy (it
+    # can fall back to "localhost.localdomain" and clobber the hostname).
+    if [ -s /run/NetworkManager/initrd/hostname ]; then
+        cat /run/NetworkManager/initrd/hostname > /proc/sys/kernel/hostname
+    fi
 }
 
 nm_reload_connections() {

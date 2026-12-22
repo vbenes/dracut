@@ -15,11 +15,6 @@ if [ -z "${DRACUT_SYSTEMD-}" ]; then
     fi
 fi
 
-if [ -e /usr/lib/systemd/system/nm-initrd.service ] \
-    && [ -s /run/NetworkManager/initrd/hostname ]; then
-    cat /run/NetworkManager/initrd/hostname > /proc/sys/kernel/hostname
-fi
-
 kf_get_string() {
     # NetworkManager writes keyfiles (glib's GKeyFile API). Have a naive
     # parser for it.
